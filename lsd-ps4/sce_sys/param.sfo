@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<param>
+  <titleid>LSDR00001</titleid>
+  <title>LSD Revamped</title>
+  <version>01.00</version>
+  <category>Game</category>
+  <attribute>0x1200</attribute>
+  <content_id>UP0001-LSDR00001_00-0000000000000000</content_id>
+  <region>int</region>
+  <pubtoolinfo>OpenOrbis</pubtoolinfo>
+</param>
