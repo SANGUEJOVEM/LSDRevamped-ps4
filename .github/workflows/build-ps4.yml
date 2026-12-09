@@ -46,8 +46,8 @@ jobs:
       - name: Build PS4 executable and FPKG
         working-directory: ${{ github.workspace }}/lsd-ps4
         run: |
-          export OPENORBIS_SDK=/opt/OpenOrbisPS4Toolchain
-          export OO_PS4_TOOLCHAIN=/opt/OpenOrbisPS4Toolchain
+          export OPENORBIS_SDK=/lib/OpenOrbisSDK
+          export OO_PS4_TOOLCHAIN=/lib/OpenOrbisSDK
           make clean
           make -j$(nproc)
 
