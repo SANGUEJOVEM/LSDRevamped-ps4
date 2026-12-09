@@ -1,12 +1,16 @@
 # PS4 OpenOrbis build (OpenOrbis-PS4-Toolchain + PkgTool.Core)
 # Based on LSDRevamped-Vita port
+# Container: openorbisofficial/toolchain:latest (Docker Hub)
+# Tools (clang, orbis-fake-sign, orbis-pub-gen) are in PATH via /lib/OpenOrbisSDK/bin/linux
+# SDK headers/libs at /lib/OpenOrbisSDK
+# PkgTool.Core at /opt/PkgTool.Core/PkgTool.Core.dll
 
-OPENORBIS_SDK ?= /opt/OpenOrbisPS4Toolchain
-PREFIX      := $(OPENORBIS_SDK)/usr/bin
-CC          := $(PREFIX)/clang
-CXX         := $(PREFIX)/clang++
-AR          := $(PREFIX)/llvm-ar
-OBJCOPY     := $(PREFIX)/llvm-objcopy
+CC          := clang
+CXX         := clang++
+AR          := llvm-ar
+OBJCOPY     := llvm-objcopy
+
+SDK_ROOT    := /lib/OpenOrbisSDK
 
 TITLE       := LSD Revamped
 TITLEID     := LSDR00001
@@ -27,8 +31,8 @@ OBJ := $(patsubst src/%.c,$(BUILD)/%.o,$(SRC)) $(patsubst src/lua/%.c,$(BUILD)/l
 CFLAGS := -O2 -g -Wall -Wno-unused-parameter -ffast-math -Isrc \
           -target x86_64-scei-ps4 -fPIC \
           -D__PS4__ -D__ORBIS__ \
-          -I$(OPENORBIS_SDK)/include \
-          -I$(OPENORBIS_SDK)/usr/include
+          -I$(SDK_ROOT)/include \
+          -I$(SDK_ROOT)/usr/include
 
 # Link against Piglet (OpenGL ES 2) + required stubs
 LIBS := -lSceLibKernel_stub -lScePigletv2VSH_stub -lSceVideoOut_stub \
@@ -39,7 +43,7 @@ LIBS := -lSceLibKernel_stub -lScePigletv2VSH_stub -lSceVideoOut_stub \
         -lz -lm -lc -lstdc++
 
 LDFLAGS := -target x86_64-scei-ps4 -fPIC \
-           -L$(OPENORBIS_SDK)/lib -L$(OPENORBIS_SDK)/usr/lib \
+           -L$(SDK_ROOT)/lib -L$(SDK_ROOT)/usr/lib \
            -Wl,--allow-shlib-undefined
 
 # Synth needs exact float maths
@@ -60,12 +64,12 @@ $(BUILD)/lsdr.elf: $(OBJ)
 # Create SELF (fake-signed eboot.bin)
 $(BUILD)/eboot.bin: $(BUILD)/lsdr.elf
 	@mkdir -p $(BUILD)
-	$(OPENORBIS_SDK)/bin/orbis-fake-sign $< $@
+	orbis-fake-sign $< $@
 
 # Create param.sfo
 $(BUILD)/param.sfo:
 	@mkdir -p $(BUILD)
-	$(OPENORBIS_SDK)/bin/orbis-pub-gen --create-sfo $(BUILD)/param.sfo \
+	orbis-pub-gen --create-sfo $(BUILD)/param.sfo \
 	  --title "$(TITLE)" --title-id $(TITLEID) --version $(VERSION) \
 	  --category Game --attr 0x1200
 
@@ -96,7 +100,7 @@ $(GP4): $(BUILD)/eboot.bin $(BUILD)/param.sfo sce_sys/icon0.png
 	@echo '</Project>' >> $@
 
 $(FPKG): $(GP4)
-	cd $(BUILD) && dotnet PkgTool.Core.dll build "$(TITLEID).gp4" --output "$(TITLEID)_$(VERSION).fpkg"
+	cd $(BUILD) && dotnet /opt/PkgTool.Core/PkgTool.Core.dll build "$(TITLEID).gp4" --output "$(TITLEID)_$(VERSION).fpkg"
 
 # Copy Vita data conversion tools
 tools:
