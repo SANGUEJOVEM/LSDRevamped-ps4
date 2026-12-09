@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 60
 
-    # Use official OpenOrbis toolchain container with everything pre-installed
+    # Use official OpenOrbis toolchain container from Docker Hub
     container:
-      image: ghcr.io/openorbis/openorbis-ps4-toolchain:latest
+      image: openorbisofficial/toolchain:latest
       options: --user root
 
     steps:
