@@ -1,0 +1,59 @@
+name: Build PS4 FPKG
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ps4-port]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+
+    # Use official OpenOrbis toolchain container with everything pre-installed
+    container:
+      image: ghcr.io/openorbis/openorbis-ps4-toolchain:latest
+      options: --user root
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Python deps
+        run: |
+          cd lsd-ps4
+          python3 -m venv venv
+          source venv/bin/activate
+          pip install --upgrade pip
+          pip install numpy pillow pyyaml lz4
+
+      - name: Build game data
+        run: |
+          cd lsd-ps4
+          source venv/bin/activate
+          git clone https://github.com/figglewatts/LSDRevamped.git LSDRevamped || true
+          python3 tools/build_data_ps4.py --lsdr LSDRevamped --out lsdr-data --jobs $(nproc)
+
+      - name: Build PS4 executable and FPKG
+        run: |
+          cd lsd-ps4
+          export OPENORBIS_SDK=/opt/OpenOrbisPS4Toolchain
+          export OO_PS4_TOOLCHAIN=/opt/OpenOrbisPS4Toolchain
+          make clean
+          make -j$(nproc)
+
+      - name: Upload FPKG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lsdrevamped-ps4-fpkg
+          path: lsd-ps4/build/ps4/LSDR00001_01.00.fpkg
+          retention-days: 30
+
+      - name: Upload game data
+        uses: actions/upload-artifact@v4
+        with:
+          name: lsdrevamped-ps4-data
+          path: lsd-ps4/lsdr-data/lsdr/
+          retention-days: 30
