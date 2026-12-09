@@ -18,8 +18,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      - name: Install git (for submodules if needed)
+        run: |
+          apt-get update && apt-get install -y git
 
       - name: Setup Python deps
         run: |
