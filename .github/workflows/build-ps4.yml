@@ -32,14 +32,14 @@ jobs:
         working-directory: ${{ github.workspace }}/lsd-ps4
         run: |
           python3 -m venv venv
-          source venv/bin/activate
+          . venv/bin/activate
           pip install --upgrade pip
           pip install numpy pillow pyyaml lz4
 
       - name: Build game data
         working-directory: ${{ github.workspace }}/lsd-ps4
         run: |
-          source venv/bin/activate
+          . venv/bin/activate
           git clone https://github.com/figglewatts/LSDRevamped.git LSDRevamped || true
           python3 tools/build_data_ps4.py --lsdr LSDRevamped --out lsdr-data --jobs $(nproc)
 
