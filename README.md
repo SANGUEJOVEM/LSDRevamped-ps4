@@ -10,7 +10,7 @@ An unofficial native PlayStation 4 homebrew port of **LSD: Revamped** (the fan r
 
 - **Native PS4 Execution (`1920x1080 @ 60 FPS`)** built with OpenOrbis / PacBrew & SDL2.
 - **Dual Visual Modes:** Toggle between classic PS1-style low-resolution dithered rendering and clean widescreen rendering on the fly.
-- **Full DualShock 4 Support:** Dual analog sticks, D-Pad, triggers, Options (Pause), and Touchpad (graphics preset toggle).
+- **Full DualShock 4 Support:** Dual analog sticks, D-Pad, Options (graphics toggle), Touchpad (Pause), Cross (Run/Interact).
 - **Audio & Save Support:** Full PCM audio playback and dream journal saving on `/data/lsdr/`.
 - **Windows Setup Wizard:** Includes a dark-themed Windows Forms installer (`tools/wizard/`) supporting both USB preparation and direct FTP transfer to the PS4.
 
@@ -60,13 +60,13 @@ Because retail PS4 firmware does not expose `libSceShaccVSH.sprx` inside applica
 | :--- | :--- |
 | **Left Analog / D-Pad** | Move / Walk |
 | **Right Analog** | Look / Camera |
-| **Cross (`X`)** | Confirm / Interact |
+| **Cross (`X`)** | Confirm / Interact / **Run** |
 | **Circle (`O`)** | Cancel / Back |
 | **Square (`[]`) / Triangle (`/_\`)** | Action / UI Functions |
 | **L1 / R1** | Switch Tabs / Look |
-| **L2 / R2** | Run / Strafe |
-| **Options** | Pause Menu |
-| **Touchpad Click** | Toggle Classic / Revamped Graphics |
+| **L2 / R2** | (Unused) |
+| **Options** | Toggle Classic / Revamped Graphics |
+| **Touchpad Click** | Pause Menu |
 
 ---
 
