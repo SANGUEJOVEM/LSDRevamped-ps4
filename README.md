@@ -41,7 +41,7 @@ An unofficial native PlayStation 4 homebrew port of LSD: Revamped (the fan remak
    ```
 3. **Copy OpenGL Modules (.sprx):** Place `libScePigletv2VSH.sprx` and `libSceShaccVSH.sprx` into `/data/self/system/common/lib/` via FTP (Binary mode).
 
-   ```
+   ---
    
 ### How to Obtain / Generate the `.pak` Files
 
