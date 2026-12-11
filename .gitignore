@@ -68,3 +68,6 @@ storageconf.yaml
 .env
 
 **/.DS_Store
+
+# Extracted game data
+/lsd real/
