@@ -13,13 +13,11 @@ namespace LSDRevampedPS4Wizard
     {
         private ComboBox cmbOption;
         private TextBox txtPakSource;
-        private TextBox txtSprxSource;
         private TextBox txtPkgSource;
         private TextBox txtPs4Ip;
         private TextBox txtPs4Port;
         private TextBox txtDestination;
         private Button btnBrowsePak;
-        private Button btnBrowseSprx;
         private Button btnBrowsePkg;
         private Button btnBrowseDestination;
         private Button btnInstall;
@@ -27,7 +25,6 @@ namespace LSDRevampedPS4Wizard
         private TextBox txtLog;
         private Label lblOption;
         private Label lblPakSource;
-        private Label lblSprxSource;
         private Label lblPkgSource;
         private Label lblPs4Ip;
         private Label lblPs4Port;
@@ -37,6 +34,7 @@ namespace LSDRevampedPS4Wizard
         private Panel panelSources;
 
         private string autoPayloadPath;
+        private string sprxPayloadPath;
         private bool autoDetected = false;
 
         public WizardForm()
@@ -49,7 +47,7 @@ namespace LSDRevampedPS4Wizard
         private void InitializeComponent()
         {
             this.Text = "LSD: Revamped PS4 Installer Wizard";
-            this.Size = new Size(700, 580);
+            this.Size = new Size(700, 540);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -79,11 +77,11 @@ namespace LSDRevampedPS4Wizard
             cmbOption.SelectedIndex = 0;
             cmbOption.SelectedIndexChanged += (s, e) => UpdateUIForOption();
 
-            // Sources panel (common)
+            // Sources panel (common) - only PAK and PKG now, SPRX is automatic
             panelSources = new Panel
             {
                 Location = new Point(20, 60),
-                Size = new Size(640, 130),
+                Size = new Size(640, 90),
                 BorderStyle = BorderStyle.FixedSingle
             };
 
@@ -92,22 +90,27 @@ namespace LSDRevampedPS4Wizard
             btnBrowsePak = new Button { Text = "Procurar", Location = new Point(530, 7), Size = new Size(90, 25), BackColor = Color.FromArgb(60, 60, 60), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
             btnBrowsePak.Click += (s, e) => BrowseFolder(txtPakSource);
 
-            lblSprxSource = new Label { Text = "Pasta dos .sprx:", Location = new Point(10, 45), Size = new Size(120, 20), ForeColor = Color.White };
-            txtSprxSource = new TextBox { Location = new Point(140, 43), Size = new Size(380, 23), BackColor = Color.FromArgb(45, 45, 45), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
-            btnBrowseSprx = new Button { Text = "Procurar", Location = new Point(530, 42), Size = new Size(90, 25), BackColor = Color.FromArgb(60, 60, 60), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
-            btnBrowseSprx.Click += (s, e) => BrowseFolder(txtSprxSource);
-
-            lblPkgSource = new Label { Text = "Arquivo .pkg:", Location = new Point(10, 80), Size = new Size(120, 20), ForeColor = Color.White };
-            txtPkgSource = new TextBox { Location = new Point(140, 78), Size = new Size(380, 23), BackColor = Color.FromArgb(45, 45, 45), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
-            btnBrowsePkg = new Button { Text = "Procurar", Location = new Point(530, 77), Size = new Size(90, 25), BackColor = Color.FromArgb(60, 60, 60), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+            lblPkgSource = new Label { Text = "Arquivo .pkg:", Location = new Point(10, 45), Size = new Size(120, 20), ForeColor = Color.White };
+            txtPkgSource = new TextBox { Location = new Point(140, 43), Size = new Size(380, 23), BackColor = Color.FromArgb(45, 45, 45), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
+            btnBrowsePkg = new Button { Text = "Procurar", Location = new Point(530, 42), Size = new Size(90, 25), BackColor = Color.FromArgb(60, 60, 60), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
             btnBrowsePkg.Click += (s, e) => BrowseFile(txtPkgSource, "PKG Files|*.pkg");
 
-            panelSources.Controls.AddRange(new Control[] { lblPakSource, txtPakSource, btnBrowsePak, lblSprxSource, txtSprxSource, btnBrowseSprx, lblPkgSource, txtPkgSource, btnBrowsePkg });
+            // SPRX info label (shows automatic detection)
+            Label lblSprxInfo = new Label
+            {
+                Text = "Bibliotecas .sprx: Incluidas automaticamente (payload/sprx/)",
+                Location = new Point(10, 70),
+                Size = new Size(500, 20),
+                ForeColor = Color.FromArgb(0, 255, 128),
+                Font = new Font("Segoe UI", 8)
+            };
+
+            panelSources.Controls.AddRange(new Control[] { lblPakSource, txtPakSource, btnBrowsePak, lblPkgSource, txtPkgSource, btnBrowsePkg, lblSprxInfo });
 
             // Option A panel
             panelOptionA = new Panel
             {
-                Location = new Point(20, 210),
+                Location = new Point(20, 170),
                 Size = new Size(640, 80),
                 BorderStyle = BorderStyle.FixedSingle
             };
@@ -123,7 +126,7 @@ namespace LSDRevampedPS4Wizard
             // Option B panel
             panelOptionB = new Panel
             {
-                Location = new Point(20, 210),
+                Location = new Point(20, 170),
                 Size = new Size(640, 80),
                 BorderStyle = BorderStyle.FixedSingle,
                 Visible = false
@@ -142,16 +145,16 @@ namespace LSDRevampedPS4Wizard
             // Progress bar
             progressBar = new ProgressBar
             {
-                Location = new Point(20, 310),
+                Location = new Point(20, 270),
                 Size = new Size(640, 25),
                 Style = ProgressBarStyle.Continuous
             };
 
             // Log textbox
-            Label lblLog = new Label { Text = "Log:", Location = new Point(20, 350), Size = new Size(60, 20), ForeColor = Color.White };
+            Label lblLog = new Label { Text = "Log:", Location = new Point(20, 310), Size = new Size(60, 20), ForeColor = Color.White };
             txtLog = new TextBox
             {
-                Location = new Point(20, 375),
+                Location = new Point(20, 335),
                 Size = new Size(640, 130),
                 Multiline = true,
                 ReadOnly = true,
@@ -166,7 +169,7 @@ namespace LSDRevampedPS4Wizard
             btnInstall = new Button
             {
                 Text = "INSTALAR",
-                Location = new Point(280, 520),
+                Location = new Point(280, 480),
                 Size = new Size(140, 40),
                 BackColor = Color.FromArgb(0, 180, 0),
                 ForeColor = Color.White,
@@ -200,19 +203,21 @@ namespace LSDRevampedPS4Wizard
                     string[] pakFiles = Directory.GetFiles(paksPath, "*.pak");
                     string[] sprxFiles = Directory.GetFiles(sprxPath, "*.sprx");
 
-                    if (pkgFiles.Length > 0 && pakFiles.Length > 0 && sprxFiles.Length > 0)
+                    if (pkgFiles.Length > 0 && pakFiles.Length > 0 && sprxFiles.Length >= 2)
                     {
                         autoPayloadPath = payloadPath;
+                        sprxPayloadPath = sprxPath;
                         autoDetected = true;
                         txtPakSource.Text = paksPath;
-                        txtSprxSource.Text = sprxPath;
                         txtPkgSource.Text = pkgFiles[0];
                         Log(string.Format("[AUTO] Payload detectado automaticamente em: {0}", payloadPath));
+                        Log(string.Format("[AUTO] Encontrados {0} .pak, 1 .pkg, {1} .sprx", pakFiles.Length, sprxFiles.Length));
                         return;
                     }
                 }
             }
-            Log("[INFO] Payload nao encontrado ao lado do executavel. Selecione as pastas manualmente.");
+            Log("[INFO] Payload nao encontrado ao lado do executavel. Selecione a pasta dos .pak e o .pkg manualmente.");
+            Log("[INFO] As .sprx serao buscadas automaticamente em payload/sprx/ se existirem.");
         }
 
         private void UpdateUIForOption()
@@ -245,6 +250,24 @@ namespace LSDRevampedPS4Wizard
                     target.Text = dialog.FileName;
                 }
             }
+        }
+
+        private string GetSprxSource()
+        {
+            // Priority 1: Auto-detected payload/sprx
+            if (!string.IsNullOrEmpty(sprxPayloadPath) && Directory.Exists(sprxPayloadPath))
+            {
+                return sprxPayloadPath;
+            }
+            // Priority 2: Check payload/sprx next to exe
+            string exeDir = Path.GetDirectoryName(Application.ExecutablePath);
+            string localSprx = Path.Combine(exeDir, "payload", "sprx");
+            if (Directory.Exists(localSprx))
+            {
+                return localSprx;
+            }
+            // Priority 3: Fallback - user would need to have them somewhere (but we don't ask anymore)
+            return null;
         }
 
         private void Log(string message)
@@ -303,13 +326,13 @@ namespace LSDRevampedPS4Wizard
         private async Task RunOptionA()
         {
             string pakSource = txtPakSource.Text.Trim();
-            string sprxSource = txtSprxSource.Text.Trim();
             string pkgSource = txtPkgSource.Text.Trim();
             string destination = txtDestination.Text.Trim();
+            string sprxSource = GetSprxSource();
 
             if (!Directory.Exists(pakSource)) throw new Exception("Pasta dos .pak nao encontrada.");
-            if (!Directory.Exists(sprxSource)) throw new Exception("Pasta dos .sprx nao encontrada.");
             if (!File.Exists(pkgSource)) throw new Exception("Arquivo .pkg nao encontrado.");
+            if (sprxSource == null || !Directory.Exists(sprxSource)) throw new Exception("Bibliotecas .sprx nao encontradas. Certifique-se de que a pasta payload/sprx/ existe ao lado do executavel.");
 
             string destPak = Path.Combine(destination, "data", "lsdr");
             string destSprx = Path.Combine(destination, "data", "self", "system", "common", "lib");
@@ -331,9 +354,9 @@ namespace LSDRevampedPS4Wizard
                 SetProgress(10 + (i * 60 / Math.Max(1, pakFiles.Length)));
             }
 
-            // Copy .sprx files
+            // Copy .sprx files (automatic)
             string[] sprxFiles = Directory.GetFiles(sprxSource, "*.sprx");
-            Log(string.Format("[Opcao A] Encontrados {0} arquivos .sprx", sprxFiles.Length));
+            Log(string.Format("[Opcao A] Encontrados {0} arquivos .sprx (automatico)", sprxFiles.Length));
             for (int i = 0; i < sprxFiles.Length; i++)
             {
                 string destFile = Path.Combine(destSprx, Path.GetFileName(sprxFiles[i]));
@@ -353,14 +376,14 @@ namespace LSDRevampedPS4Wizard
         private async Task RunOptionB()
         {
             string pakSource = txtPakSource.Text.Trim();
-            string sprxSource = txtSprxSource.Text.Trim();
             string pkgSource = txtPkgSource.Text.Trim();
             string ps4Ip = txtPs4Ip.Text.Trim();
             string ps4PortStr = txtPs4Port.Text.Trim();
+            string sprxSource = GetSprxSource();
 
             if (!Directory.Exists(pakSource)) throw new Exception("Pasta dos .pak nao encontrada.");
-            if (!Directory.Exists(sprxSource)) throw new Exception("Pasta dos .sprx nao encontrada.");
             if (!File.Exists(pkgSource)) throw new Exception("Arquivo .pkg nao encontrado.");
+            if (sprxSource == null || !Directory.Exists(sprxSource)) throw new Exception("Bibliotecas .sprx nao encontradas. Certifique-se de que a pasta payload/sprx/ existe ao lado do executavel.");
             if (string.IsNullOrEmpty(ps4Ip)) throw new Exception("IP do PS4 nao informado.");
             int ps4Port;
             if (!int.TryParse(ps4PortStr, out ps4Port)) throw new Exception("Porta invalida.");
@@ -382,9 +405,9 @@ namespace LSDRevampedPS4Wizard
                 SetProgress(10 + (i * 60 / Math.Max(1, pakFiles.Length)));
             }
 
-            // Upload .sprx files
+            // Upload .sprx files (automatic)
             string[] sprxFiles = Directory.GetFiles(sprxSource, "*.sprx");
-            Log(string.Format("[Opcao B] Enviando {0} arquivos .sprx...", sprxFiles.Length));
+            Log(string.Format("[Opcao B] Enviando {0} arquivos .sprx (automatico)...", sprxFiles.Length));
             for (int i = 0; i < sprxFiles.Length; i++)
             {
                 string remotePath = string.Format("/data/self/system/common/lib/{0}", Path.GetFileName(sprxFiles[i]));

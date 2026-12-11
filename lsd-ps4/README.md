@@ -78,6 +78,22 @@ make
 
 ## Installing on PS4
 
+### Quick Install (Recommended) — Use the Wizard Installer
+
+**The easiest way to install LSD: Revamped on PS4 is using the provided Wizard installer.**
+
+1. Download the latest release: `LSDRevamped_PS4_Wizard.zip` from [Releases](https://github.com/SANGUEJOVEM/LSDRevamped-ps4/releases)
+2. Extract the zip to a folder on your PC
+3. Run `LSDRevamped_PS4_Wizard.exe`
+4. Choose your installation method:
+   - **Option A — Prepare folder on PC/USB**: Creates a ready-to-copy folder structure with the PKG, all `.pak` files, and required `.sprx` libraries. Copy the folder to a USB drive, then on PS4 use GoldHEN File Manager to copy `data/` to the root of the internal HDD (`/data/`).
+   - **Option B — Direct FTP to PS4**: Enter your PS4's IP address (GoldHEN FTP runs on port 2121). The wizard uploads everything directly to your PS4 and saves the PKG to your Desktop for manual installation.
+5. Click **INSTALAR** and wait for completion
+6. Install the `.pkg` on PS4: Settings → Debug Settings → Game → Package Installer
+7. Launch the game from the PS4 home screen
+
+### Manual Install (Advanced)
+
 1. Enable GoldHEN on your PS4 (5.05/6.72/7.00/7.55/9.00/10.00/11.00)
 2. Copy the `.fpkg` file to a USB drive or transfer via FTP
 3. On PS4: Settings → Debug Settings → Game → Package Installer
@@ -87,6 +103,86 @@ make
    # Via FTP (using GoldHEN FTP server on port 2121)
    # Or via USB to /mnt/usb0/ then copy in GoldHEN file manager
    ```
+6. **Required libraries**: Copy `libScePigletv2VSH.sprx` and `libSceShaccVSH.sprx` to `/data/self/system/common/lib/` on PS4 (the wizard does this automatically)
+
+---
+
+## Controls (PS4)
+
+| Action | Button |
+|--------|--------|
+| Move / Look | Left Stick / Right Stick |
+| Walk/Run | L2 (hold) / R2 (hold) |
+| Jump | Cross (×) |
+| Interact / Open Doors | Circle (○) |
+| Menu / Pause | Options |
+| Flashlight Toggle | Triangle (△) |
+| Screenshot | Share (hold) |
+| Quick Save | L1 + R1 |
+| Quick Load | L1 + R2 |
+
+> **Note**: The game uses a custom control scheme. If controls feel wrong, delete `control_scheme.json` from `/data/lsdr/` on PS4 to reset to defaults.
+
+---
+
+## Extracting Game Assets (.pak files)
+
+If you need to extract or repack the `.pak` files (e.g., for modding or custom content):
+
+### Prerequisites
+- Python 3.8+
+- `lz4` package: `pip install lz4`
+
+### Extract a .pak file
+```bash
+cd lsd-ps4
+python3 tools/extract_pak.py data/lsdr/dreams.pak output_folder/
+```
+
+### Repack a folder into .pak
+```bash
+python3 tools/repack_pak.py output_folder/ data/lsdr/dreams.pak
+```
+
+### Batch extract all .pak files
+```bash
+for f in data/lsdr/*.pak; do
+    python3 tools/extract_pak.py "$f" "extracted/$(basename "$f" .pak)/"
+done
+```
+
+### Asset Structure
+```
+data/lsdr/
+├── dreams.pak      # Main dream textures/models
+├── dreams2.pak     # Additional dream content
+├── dreams3.pak     # More dream content
+├── intro1-4.pak    # Intro videos (converted to .webm)
+├── movies1-6.pak   # Full-motion videos
+├── music1-5.pak    # Soundtrack (OGG Vorbis)
+└── control_scheme.json  # Control mappings (auto-generated)
+```
+
+---
+
+## Tutorial: First Steps in LSD: Revamped
+
+1. **Install the game** using the Wizard (see Quick Install above)
+2. **Launch the game** — you'll see the LSD Revamped logo, then the intro video
+3. **Press any button** to skip the intro and enter the dream world
+4. **Explore** — walk around using the left stick, look with the right stick
+5. **Interact with objects** — press Circle (○) near doors, items, or NPCs
+6. **Use the flashlight** — press Triangle (△) to toggle in dark areas
+7. **Link/Travel** — find the special "link" points (glowing or distinct objects) to travel between dreams
+8. **Day counter** — each dream increments the day counter (top-left). After certain days, new content unlocks
+9. **Save/Load** — the game auto-saves on day change. Use L1+R1 to quick save, L1+R2 to quick load
+
+### Tips for New Players
+- **Don't rush** — LSD is about exploration, not objectives
+- **Textures may look blurry at first** — they sharpen as you approach (LOD system)
+- **Audio is important** — wear headphones for the full experience
+- **If stuck** — press Options to pause, check the day counter for progress
+- **Custom content** — place custom `.pak` files in `/data/lsdr/` on PS4 to add mods
 
 ## Project Structure
 
