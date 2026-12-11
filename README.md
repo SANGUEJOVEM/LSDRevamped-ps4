@@ -1,4 +1,4 @@
-LSD: Revamped — PlayStation 4 Port
+# LSD: Revamped — PlayStation 4 Port
 
 An unofficial native PlayStation 4 homebrew port of LSD: Revamped (the fan remake of the cult-classic PS1 game LSD: Dream Emulator), written in C and rendered with OpenGL ES 2.0 (Piglet) and SDL2 via the PacBrew / OpenOrbis toolchain.
 
