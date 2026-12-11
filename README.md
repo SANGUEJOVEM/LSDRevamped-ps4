@@ -41,6 +41,21 @@ An unofficial native PlayStation 4 homebrew port of LSD: Revamped (the fan remak
    ```
 3. **Copy OpenGL Modules (.sprx):** Place `libScePigletv2VSH.sprx` and `libSceShaccVSH.sprx` into `/data/self/system/common/lib/` via FTP (Binary mode).
 
+   ```
+   
+### How to Obtain / Generate the `.pak` Files
+
+You can get the required `.pak` archives in two free ways:
+
+#### Option 1: Extract from the Official PS Vita Release (Fastest)
+1. Download the latest `LSDRevamped.vpk` from [arielxflores/LSDRevamped-Vita Releases](https://github.com).
+2. Rename `LSDRevamped.vpk` to `LSDRevamped.zip` and extract it.
+3. Copy all `.pak` files from the extracted `data/lsdr/` folder (`dreams.pak`–`dreams3.pak`, `intro1.pak`–`intro4.pak`, `movies1.pak`–`movies6.pak`, `music1.pak`–`music5.pak`).
+
+#### Option 2: Pack from the PC Version of LSD: Revamped
+1. Download the free PC release of **LSD: Revamped** by Figglewatts.
+2. Clone or download [arielxflores/LSDRevamped-Vita](https://github.com) and run its included Python asset packer script pointing to your PC game folder to generate all `.pak` files automatically.
+
 ---
 
 ## Controls (DualShock 4)
