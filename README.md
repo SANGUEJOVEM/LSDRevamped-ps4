@@ -43,8 +43,8 @@ A native PlayStation 4 homebrew port of **LSD: Revamped** (Figglewatts' remake o
 * **Circle (`O`):** Interact
 * **Triangle / Square:** Look up / down
 * **L1 / R1:** Strafe
-* **Touchpad / Select:** Switch graphics profile
-* **Options / Start:** Pause menu
+* **Touchpad / Select:** Pause menu
+* **Options / Start:** Switch graphics profile
 
 ## Credits and Acknowledgments
 
