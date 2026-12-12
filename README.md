@@ -9,11 +9,11 @@ A native PlayStation 4 homebrew port of **LSD: Revamped** (Figglewatts' remake o
 
 * A jailbroken PlayStation 4 running **GoldHEN**.
 * A Windows PC (to run the Data Builder and Setup Wizard), or Linux/WSL to build the data from source.
-* An FTP client (such as FileZilla set to **Binary** transfer mode) or a USB drive + **PS4-Xplorer**.
+* Both your PC and PS4 connected to the same local network (for direct GoldHEN FTP installation) or a USB drive + **PS4-Xplorer**.
 
 ## What's Included in the Release
 
-* `LSDRevamped_PS4_Wizard.exe` — Automated setup tool that organizes the `.pkg`, `.pak` game files, and Piglet shader libraries (`libScePigletv2VSH.sprx` and `libSceShaccVSH.sprx`) into a ready-to-transfer folder structure, or sends them directly to your PS4 via FTP.
+* `LSDRevamped_PS4_Wizard.exe` — Automated setup tool that sends the `.pkg`, `.pak` game files, and Piglet shader libraries (`libScePigletv2VSH.sprx` and `libSceShaccVSH.sprx`) directly to your PS4 via GoldHEN FTP, or exports a ready-to-copy `data` folder.
 * `LSDRevamped-PS4-DataBuilder-win64.zip` — Standalone Windows tool (adapted from `arielxflores/LSDRevamped-Vita`) that downloads and converts the required `.pak` files from the upstream *LSD: Revamped* repository.
 
 ## Installation Guide
@@ -24,22 +24,18 @@ A native PlayStation 4 homebrew port of **LSD: Revamped** (Figglewatts' remake o
 * Double-click `Build LSD data.bat` and wait for the process to finish (it downloads about 450 MB and takes 10 to 30 minutes).
 * Once finished, it creates an `lsdr` folder containing all required `.pak` files (`dreams.pak`, `dreams2.pak`, `dreams3.pak`, `intro1-4.pak`, `movies1-6.pak`, and `music1-5.pak`).
 
-### Step 2: Prepare the Files with the Setup Wizard
+### Step 2: Send Files to the PS4 via GoldHEN FTP (Setup Wizard)
 
-* Download and extract the main release archive on your PC, then run `LSDRevamped_PS4_Wizard.exe`.
+* On your PS4, open **GoldHEN -> Server Settings** and enable **Enable FTP Server** (take note of the **IP address** and **Port** shown on screen, usually port `2121`).
+* On your PC, extract the main release archive and run `LSDRevamped_PS4_Wizard.exe`.
 * Select the `lsdr` folder generated in **Step 1** as your `.pak` source folder.
-* Select your desired **output directory** (or connect directly to your PS4 IP via GoldHEN FTP).
-* The Wizard generates a folder named `LSDRevamped_PS4` containing a pre-configured `data` folder with all files in their exact PS4 paths:
-  * `LSDRevamped_PS4/data/pkg/IV0001-LSDR00001_00-LSDR000010100000.pkg`
-  * `LSDRevamped_PS4/data/lsdr/*.pak`
-  * `LSDRevamped_PS4/data/self/system/common/lib/libScePigletv2VSH.sprx`
-  * `LSDRevamped_PS4/data/self/system/common/lib/libSceShaccVSH.sprx`
+* Enter your PS4's **IP address and FTP Port** in the Wizard to transfer all required files (`.pkg`, `.pak` data, and `.sprx` libraries) directly to your console automatically.
+* *(Optional)* You can also use the Wizard to export the `LSDRevamped_PS4/data` folder locally and copy `data` manually to the root (`/`) of your PS4 via USB + PS4-Xplorer or an external FTP client.
 
-### Step 3: Transfer and Install on Your PS4
+### Step 3: Install and Play
 
-* Open `LSDRevamped_PS4` and copy the `data` folder directly to the **root (`/`)** of your PS4 internal storage via FTP (**Binary** mode) or USB + PS4-Xplorer so it merges with your console's `/data` directory.
-* On your PS4, open **GoldHEN -> Package Installer** (which reads `/data/pkg` by default) and install `IV0001-LSDR00001_00-LSDR000010100000.pkg`.
-* Launch **LSD: Revamped** from the PS4 home screen.
+* On your PS4, go to **GoldHEN -> Package Installer** and install `IV0001-LSDR00001_00-LSDR000010100000.pkg`.
+* Launch **LSD: Revamped** from your PS4 home screen.
 
 ## Controls
 
