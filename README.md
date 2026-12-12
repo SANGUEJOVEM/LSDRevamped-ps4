@@ -48,9 +48,9 @@ An unofficial native PlayStation 4 homebrew port of LSD: Revamped (the fan remak
 You can get the required `.pak` archives in two free ways:
 
 ### Option 1: Extract from the Official PS Vita Release (Fastest)
-1. Download the latest `LSDRevamped.vpk` from [arielxflores/LSDRevamped-Vita Releases](https://github.com).
-2. Rename `LSDRevamped.vpk` to `LSDRevamped.zip` and extract it.
-3. Copy all `.pak` files from the extracted `data/lsdr/` folder (`dreams.pak`–`dreams3.pak`, `intro1.pak`–`intro4.pak`, `movies1.pak`–`movies6.pak`, `music1.pak`–`music5.pak`).
+1. Download the latest `LSDRevamped-ps4-DataBuilder-win64.zip` from the release
+2. Run Build LSD data.bat — it automatically downloads the free Figglewatts/LSDRevamped assets and packs everything into lsdr-data/lsdr/ (dreams.pak–dreams3.pak, intro1.pak–intro4.pak, movies1.pak–movies6.pak, music1.pak–music5.pak).
+
 
 ### Option 2: Pack from the PC Version of LSD: Revamped
 1. Download the free PC release of **LSD: Revamped** by Figglewatts.
