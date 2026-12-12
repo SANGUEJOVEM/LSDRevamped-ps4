@@ -2,7 +2,6 @@
 
 A native PlayStation 4 homebrew port of **LSD: Revamped** (Figglewatts' remake of *LSD: Dream Emulator* for PS1), built with OpenOrbis, SDL2, and Piglet (OpenGL ES 2.0).
 
-* **Repository:** `https://github.com`
 * **Note:** No copyrighted game assets are included in this repository or its releases. You must generate the `.pak` data files on your PC using the Data Builder tool provided on the Releases page.
 
 ## Requirements
